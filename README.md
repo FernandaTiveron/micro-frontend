@@ -1,6 +1,6 @@
-# 🍽️ Micro Frontends - Sistema de Pedido
+# Micro Frontends - Sistema de Pedido
 
-## 📌 Descrição
+## Descrição
 
 Este projeto foi desenvolvido com o objetivo de aplicar conceitos de **Micro Frontends**, utilizando **Webpack Module Federation** para dividir uma aplicação em partes independentes que se comunicam entre si.
 
@@ -12,7 +12,7 @@ A aplicação simula um sistema simples de pedidos, dividido em três partes:
 
 ---
 
-## 🧠 Arquitetura
+## Arquitetura
 
 O sistema segue o padrão de Micro Frontends:
 
@@ -27,7 +27,7 @@ Cada aplicação roda de forma independente e se integra via Module Federation.
 
 ---
 
-## 🚀 Tecnologias utilizadas
+## Tecnologias utilizadas
 
 * React
 * Webpack Module Federation
@@ -36,7 +36,7 @@ Cada aplicação roda de forma independente e se integra via Module Federation.
 
 ---
 
-## ⚙️ Como rodar o projeto
+## Como rodar o projeto
 
 ### 1️⃣ Clonar o repositório
 
