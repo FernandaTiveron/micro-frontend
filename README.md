@@ -1,185 +1,109 @@
-# Micro Frontends - Sistema de Pedido
+# 🧩 Micro Frontend - Sistema de Cardápio e Pedido
 
-## Descrição
-
-Este projeto foi desenvolvido com o objetivo de aplicar conceitos de **Micro Frontends**, utilizando **Webpack Module Federation** para dividir uma aplicação em partes independentes que se comunicam entre si.
-
-A aplicação simula um sistema simples de pedidos, dividido em três partes:
-
-* **Container** → aplicação principal
-* **Micro Cardápio** → lista de produtos
-* **Micro Pedido** → itens adicionados
+Este projeto foi desenvolvido como prática de arquitetura de Micro Frontends utilizando React e Webpack Module Federation, simulando um cenário real de aplicação distribuída e escalável.
 
 ---
 
-## Arquitetura
+## 📌 Objetivo
 
-O sistema segue o padrão de Micro Frontends:
+O sistema foi dividido em três aplicações independentes:
 
-```
+- Container App → Aplicação principal (host)
+- Micro Cardápio → Lista de pratos disponíveis
+- Micro Pedido → Exibe os itens adicionados ao pedido
+
+O objetivo é demonstrar a integração entre aplicações independentes utilizando Module Federation.
+
+---
+
+## 🧱 Estrutura do Projeto
+
 micro-frontend/
-  ├── container
-  ├── cardapio
-  └── pedido
-```
-
-Cada aplicação roda de forma independente e se integra via Module Federation.
+├── container/
+├── cardapio/
+├── pedido/
 
 ---
 
-## Tecnologias utilizadas
+## 🚀 Tecnologias Utilizadas
 
-* React
-* Webpack Module Federation
-* JavaScript
-* CRACO (para customização do Webpack)
-
----
-
-## Como rodar o projeto
-
-### 1️⃣ Clonar o repositório
-
-```bash
-git clone <seu-repositorio>
-cd micro-frontend
-```
+- React
+- JavaScript (ES6+)
+- Webpack Module Federation
+- CRACO
+- React Hooks
 
 ---
 
-### 2️⃣ Instalar dependências
+## ⚙️ Como rodar o projeto
 
-Execute em cada pasta:
+### 1. Instalar dependências
 
-```bash
-cd cardapio
+Dentro de cada pasta (container, cardapio, pedido), execute:
+
 npm install
 
-cd ../pedido
-npm install
-
-cd ../container
-npm install
-```
-
 ---
 
-### 3️⃣ Rodar as aplicações
+### 2. Rodar os micros
 
-⚠️ IMPORTANTE: rodar na ordem
-
----
-
-#### ▶️ Cardápio
-
-```bash
+### Cardápio
 cd cardapio
 npm start
-```
-
-Rodará em:
-👉 http://localhost:3001
+Rodando em: http://localhost:3001
 
 ---
 
-#### ▶️ Pedido
-
-```bash
+### Pedido
 cd pedido
 npm start
-```
-
-Rodará em:
-👉 http://localhost:3002
+Rodando em: http://localhost:3002
 
 ---
 
-#### ▶️ Container
-
-```bash
+### Container
 cd container
 npm start
-```
-
-Rodará em:
-👉 http://localhost:3000
+Rodando em: http://localhost:3000
 
 ---
 
-## 🔗 Integração com Module Federation
+## 🔗 Comunicação entre os micros
 
-O container consome os micros utilizando:
+Este projeto utiliza Webpack Module Federation, permitindo que aplicações independentes compartilhem componentes em tempo de execução.
 
-```js
-const Cardapio = React.lazy(() => import("cardapio/Cardapio"));
-const Pedido = React.lazy(() => import("pedido/Pedido"));
-```
+- O Container consome os micros remotamente
+- O Cardápio fornece os pratos disponíveis
+- O Pedido exibe os itens selecionados
 
-Cada micro expõe seus componentes via:
+A comunicação também pode ocorrer via eventos globais:
 
-```js
-exposes: {
-  "./Cardapio": "./src/Cardapio"
-}
-```
+window.dispatchEvent(...)
+window.addEventListener(...)
 
 ---
 
-## 🔄 Comunicação entre Micros
+## 🧠 Conceitos aplicados
 
-A comunicação entre os micro frontends é feita através de **eventos globais**, utilizando a API do navegador:
-
-### 📤 Envio (Cardápio)
-
-```js
-window.dispatchEvent(
-  new CustomEvent("addItem", { detail: item })
-);
-```
+- Micro Frontends
+- Module Federation
+- Componentização
+- Comunicação entre aplicações
+- React Hooks
+- Lazy loading
 
 ---
 
-### 📥 Recebimento (Pedido)
+## 📦 Module Federation
 
-```js
-window.addEventListener("addItem", (event) => {
-  // adiciona item ao pedido
-});
-```
+Permite que aplicações:
 
----
-
-## ✅ Funcionalidades
-
-* Listagem de pratos
-* Adição de itens ao pedido
-* Atualização dinâmica do pedido
-* Integração entre aplicações independentes
+- Compartilhem código
+- Sejam independentes
+- Sejam integradas dinamicamente
 
 ---
 
-## 🧩 Boas práticas aplicadas
-
-* Separação por responsabilidade
-* Arquitetura desacoplada
-* Uso de lazy loading com React
-* Comunicação simples entre micros
-* Organização modular
-
----
-
-## 🎯 Objetivo acadêmico
-
-Este projeto foi desenvolvido para praticar:
-
-* Arquitetura de Micro Frontends
-* Integração com Webpack Module Federation
-* Comunicação entre aplicações independentes
-* Organização de projetos escaláveis
-
----
-
-## 👩‍💻 Autora
+## 👩‍💻 Desenvolvido por
 
 Fernanda Tiveron
-UX/UI Designer & Desenvolvedora Frontend
